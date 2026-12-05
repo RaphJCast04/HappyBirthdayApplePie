@@ -101,7 +101,7 @@ function checkCode(){
   if(v===String(CODES[pcDay]).trim().toLowerCase()){
     unlocked.add(pcDay);$("pcOv").classList.remove("on");openDay(pcDay);
   }else{
-    $("pcErr").textContent="Hmm, that’s not the secret code. Ask me for it 💕";
+    $("pcErr").textContent="Hmm, that’s not the secret code. Ask him for it 💕";
     const p=document.querySelector(".pc");p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");
     $("pcInput").select();
   }
