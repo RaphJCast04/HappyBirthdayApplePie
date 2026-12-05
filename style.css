@@ -1,0 +1,609 @@
+/* ==========================================================
+   BIRTHDAY WEEK WEBSITE: STYLES
+   Table of contents:
+     1. Colors & settings  (edit colors here!)
+     2. Page basics
+     2b. Video background  (your mp4)
+     3. Calendar
+     4. Envelope popup & letter
+     4b. Passcode popup
+     5. Birthday cake scene
+     6. Confetti
+     7. Animations
+   ========================================================== */
+
+
+/* ==========================================================
+   1. COLORS & SETTINGS
+   Change a color here and it updates everywhere.
+   ========================================================== */
+:root {
+  /* Main colors */
+  --bg:        #fff0f3;   /* page background */
+  --card:      #ffffff;   /* calendar background */
+  --ink:       #5a2a3a;   /* main text color */
+  --pink:      #ff6b8b;   /* main accent (headers, buttons) */
+  --soft:      #ffd6e0;   /* light pink (highlighted dates) */
+  --paper:     #fffaf0;   /* letter paper */
+
+  /* Video background */
+  --video-shade: rgba(255, 240, 243, 0.35);  /* tint over the video (raise the last number for a stronger tint, 0 for none) */
+
+  /* Envelope colors */
+  --envelope:       #ffb3c6;
+  --envelope-fold:  #ff8fab;
+
+  /* Letter text colors */
+  --letter-text:    #5a2a3a;
+  --letter-title:   #e0446a;
+
+  /* Cake scene colors */
+  --cake-bg-top:    #2a1040;
+  --cake-bg-bottom: #5a1a50;
+  --countdown:      #ffd166;
+
+  /* Fonts */
+  --font: Georgia, "Times New Roman", serif;
+
+  /* Required for phones (keeps content clear of notches) */
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Dark mode colors (used if her phone is in dark mode) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:    #2a1620;
+    --card:  #3b1f2c;
+    --ink:   #ffe3ea;
+    --soft:  #5a2a3a;
+    --paper: #fff6e6;
+  }
+}
+
+
+/* ==========================================================
+   2. PAGE BASICS
+   ========================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Main title */
+h1 {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin: 28px 12px 4px;
+  color: var(--pink);
+}
+
+/* Text under the title */
+.sub {
+  margin: 0 12px 22px;
+  opacity: 0.85;
+}
+
+/* Reusable pink button */
+.btn {
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: var(--pink);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 107, 139, 0.5);
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+
+/* ==========================================================
+   2b. VIDEO BACKGROUND
+   Put your video in the same folder as index.html and name it
+   background.mp4 (or change the name in index.html).
+   ========================================================== */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* fills the screen without stretching */
+}
+
+/* Soft tint on top of the video so text stays readable */
+.bg-shade {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--video-shade);
+  pointer-events: none;
+}
+
+/* Easier-to-read title on top of the video */
+h1,
+.sub {
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
+}
+
+
+/* ==========================================================
+   3. CALENDAR
+   ========================================================== */
+
+/* Calendar card */
+.calwrap {
+  width: calc(100% - 24px);
+  max-width: 720px;
+  margin: 0 auto 40px;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(255, 107, 139, 0.25);
+  overflow: hidden;
+}
+
+/* Pink header (year + month) */
+.calhead {
+  position: relative;
+  padding: 22px 12px 14px;
+  background: var(--pink);
+  color: #fff;
+}
+
+/* Little ring-binder holes at the top */
+.calhead::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(circle, #fff 4px, transparent 5px) 0 0 / 36px 10px repeat-x;
+}
+
+.calhead h2 {
+  margin: 6px 0 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.calhead small {
+  opacity: 0.9;
+}
+
+/* Weekday names row (MON TUE WED...) and date grid: 7 columns */
+.wk,
+.cal {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.wk div {
+  padding: 10px 0;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pink);
+  border-bottom: 2px solid var(--soft);
+}
+
+/* The grid of dates */
+.cal {
+  padding: 6px;
+  gap: 4px;
+}
+
+/* One date square */
+.cell {
+  min-height: 58px;
+  padding: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  color: inherit;
+  font: inherit;
+  border: 2px solid transparent;
+  border-radius: 12px;
+}
+
+.cell .num {
+  font-size: 1.05rem;
+}
+
+/* Dates from other months (faded) */
+.cell.mute {
+  opacity: 0.3;
+}
+
+/* Clickable dates (Dec 7 to 13) */
+.cell.gift {
+  background: var(--soft);
+  border-color: var(--pink);
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cell.gift:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 14px rgba(255, 107, 139, 0.4);
+}
+
+/* The little envelope emoji on clickable dates */
+.cell.gift .ic {
+  font-size: 1.1rem;
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* Birthday date (Dec 13) */
+.cell.bday {
+  background: var(--pink);
+  color: #fff;
+}
+
+/* Text under the calendar */
+.legend {
+  padding: 10px 12px 16px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* Smaller sizes for phones */
+@media (max-width: 480px) {
+  .cell      { min-height: 48px; }
+  .cell .num { font-size: 0.95rem; }
+  .wk div    { font-size: 0.62rem; }
+}
+
+
+/* ==========================================================
+   4. ENVELOPE POPUP & LETTER
+   ========================================================== */
+
+/* Dark background behind the popup */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  padding: 16px;
+  display: none;                 /* hidden until a date is clicked */
+  align-items: center;
+  justify-content: center;
+  background: rgba(60, 10, 30, 0.6);
+}
+
+.overlay.on {
+  display: flex;
+}
+
+/* The popup box */
+.panel {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  padding: 20px;
+  overflow-y: auto;
+  background: var(--bg);
+  border-radius: 20px;
+}
+
+/* Close button (X) */
+.x {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+  border: 0;
+  font-size: 1.6rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- Envelope ---------- */
+.env {
+  position: relative;
+  width: 240px;
+  height: 160px;
+  margin: 40px auto 20px;
+  cursor: pointer;
+  animation: bob 2s ease-in-out infinite;
+}
+
+/* Front of the envelope */
+.env .body {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  background:
+    linear-gradient(135deg, transparent 49%, var(--envelope-fold) 50%) left  / 50% 100% no-repeat,
+    linear-gradient(225deg, transparent 49%, var(--envelope-fold) 50%) right / 50% 100% no-repeat,
+    var(--envelope);
+}
+
+/* Top flap (opens upward) */
+.env .flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 100%;
+  height: 85px;
+  background: var(--pink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.6s;
+}
+
+/* Heart seal */
+.env .seal {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  font-size: 1.6rem;
+  transition: opacity 0.3s;
+}
+
+/* Paper that slides out */
+.env .paper {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  background: var(--paper);
+  border-radius: 6px;
+  transition: transform 0.7s 0.3s;
+}
+
+/* Envelope after it is clicked */
+.env.open                { animation: none; }
+.env.open .flap          { transform: rotateX(180deg); z-index: 1; }
+.env.open .seal          { opacity: 0; }
+.env.open .paper         { transform: translateY(-60px); }
+
+/* "Tap the envelope" text */
+.hint {
+  opacity: 0.8;
+  font-style: italic;
+}
+
+/* ---------- Letter ---------- */
+.letter {
+  display: none;                 /* hidden until the envelope opens */
+  padding: 22px 20px;
+  background: var(--paper);
+  color: var(--letter-text);
+  border-radius: 10px;
+  text-align: left;
+  line-height: 1.7;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  animation: pop 0.6s;
+}
+
+.letter.on {
+  display: block;
+}
+
+/* Letter title */
+.letter h2 {
+  margin: 0 0 10px;
+  font-size: 1.3rem;
+  color: var(--letter-title);
+  text-align: center;
+}
+
+/* "Forever yours, ..." */
+.letter .sig {
+  margin-top: 14px;
+  text-align: right;
+  font-style: italic;
+}
+
+
+/* ==========================================================
+   4b. PASSCODE POPUP
+   ========================================================== */
+.pc {
+  padding: 28px 22px 24px;
+}
+
+.pc-lock {
+  font-size: 2.6rem;
+}
+
+.pc h3 {
+  margin: 4px 0 6px;
+  color: var(--pink);
+}
+
+.pc p {
+  margin: 0 0 14px;
+  opacity: 0.85;
+}
+
+/* Where she types the code */
+.pc input {
+  width: 100%;
+  max-width: 220px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 1.3rem;
+  text-align: center;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  background: var(--card);
+  border: 2px solid var(--soft);
+  border-radius: 12px;
+  outline: none;
+}
+
+.pc input:focus {
+  border-color: var(--pink);
+}
+
+/* "Wrong code" message */
+.pc-err {
+  min-height: 1.4em;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--letter-title);
+}
+
+/* Shake when the code is wrong */
+.pc.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+
+/* ==========================================================
+   5. BIRTHDAY CAKE SCENE
+   ========================================================== */
+
+/* Full-screen purple background */
+#cakeScene {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  padding: 16px;
+  display: none;                 /* hidden until Dec 13 is clicked */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(var(--cake-bg-top), var(--cake-bg-bottom));
+  color: #fff;
+}
+
+#cakeScene.on {
+  display: flex;
+}
+
+/* "Happy Birthday" title */
+#cakeScene h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 7vw, 3rem);
+  color: #ffd6e0;
+  text-shadow: 0 0 18px #ff6b8b;
+}
+
+/* The cake drawing */
+.cake {
+  width: min(280px, 70vw);
+  margin: 10px auto;
+}
+
+/* Candle flame */
+.flame {
+  transform-origin: 150px 62px;
+  animation: flicker 0.3s infinite alternate;
+}
+
+/* Flame after it is blown out */
+.flame.out {
+  display: none;
+}
+
+/* Countdown number (3, 2, 1) */
+#count {
+  height: 6rem;
+  font-size: 5rem;
+  font-weight: bold;
+  color: var(--countdown);
+  text-shadow: 0 0 20px var(--countdown);
+}
+
+#count.tick {
+  animation: tick 0.9s;
+}
+
+/* "Back" button (top-left) */
+.back {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+
+/* ==========================================================
+   6. CONFETTI
+   ========================================================== */
+.conf {
+  position: fixed;
+  top: -20px;
+  z-index: 25;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+
+/* ==========================================================
+   7. ANIMATIONS
+   ========================================================== */
+
+/* Gentle floating up and down (envelope, emoji) */
+@keyframes bob {
+  50% { transform: translateY(-8px); }
+}
+
+/* Letter sliding in */
+@keyframes pop {
+  from { opacity: 0; transform: translateY(30px) scale(0.9); }
+}
+
+/* Candle flame flickering */
+@keyframes flicker {
+  to { transform: scale(1.15, 0.9) rotate(4deg); }
+}
+
+/* Countdown number zooming in */
+@keyframes tick {
+  from { transform: scale(2); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Confetti falling */
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}

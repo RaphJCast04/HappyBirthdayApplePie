@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Countdown to Celebrate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Background video: put your file in this folder and name it background.mp4 -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bebepics.mp4" type="video/mp4">
+</video>
+<div class="bg-shade"></div>
+
+<h1>Seven Days of Love 💖</h1>
+<p class="sub">Tap a day, my love. Each one has a letter waiting for you.</p>
+<div class="calwrap">
+  <div class="calhead"><small>2026</small><h2>December</h2></div>
+  <div class="wk"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div>
+  <div class="cal" id="grid"></div>
+</div>
+
+<div class="overlay" id="ov">
+  <div class="panel">
+    <button class="x" id="close" aria-label="Close">×</button>
+    <div id="dayTitle" style="font-size:1.2rem;color:var(--pink);font-weight:bold"></div>
+    <div class="env" id="env"><div class="paper"></div><div class="body"></div><div class="flap"></div><div class="seal">💗</div></div>
+    <p class="hint" id="hint">Tap the envelope to open it ✉️</p>
+    <div class="letter" id="letter"></div>
+  </div>
+</div>
+
+<!-- Passcode popup -->
+<div class="overlay" id="pcOv">
+  <div class="panel pc">
+    <button class="x" id="pcClose" aria-label="Close">×</button>
+    <div class="pc-lock">🔒</div>
+    <h3 id="pcTitle"></h3>
+    <p>Enter the secret code to open this day’s letter.</p>
+    <input id="pcInput" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Secret code">
+    <div class="pc-err" id="pcErr"></div>
+    <button class="btn" id="pcGo">Unlock 💗</button>
+  </div>
+</div>
+
+<div id="cakeScene">
+  <button class="back" id="back">← Back</button>
+  <h2>Happy Birthday, My Love! 🎉</h2>
+  <svg class="cake" viewBox="0 0 300 260" aria-label="Birthday cake">
+    <ellipse cx="150" cy="240" rx="130" ry="14" fill="rgba(0,0,0,.3)"/>
+    <rect x="30" y="160" width="240" height="70" rx="12" fill="#ff8fab"/>
+    <rect x="60" y="100" width="180" height="64" rx="12" fill="#ffb3c6"/>
+    <path d="M30 172q15 22 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0v-14H30z" fill="#fff"/>
+    <path d="M60 112q15 20 30 0t30 0t30 0t30 0t30 0v-12H60z" fill="#fff"/>
+    <circle cx="90" cy="205" r="6" fill="#ffd166"/><circle cx="150" cy="210" r="6" fill="#9be7a4"/><circle cx="210" cy="205" r="6" fill="#ffd166"/>
+    <rect x="144" y="68" width="12" height="34" rx="3" fill="#7ec8ff"/>
+    <rect x="144" y="76" width="12" height="5" fill="#fff"/><rect x="144" y="88" width="12" height="5" fill="#fff"/>
+    <g class="flame" id="flame"><path d="M150 32c14 14 10 28 0 32c-10-4-14-18 0-32z" fill="#ffb703"/><path d="M150 44c6 7 4 14 0 17c-4-3-6-10 0-17z" fill="#fff3b0"/></g>
+    <text id="smoke" x="150" y="40" text-anchor="middle" font-size="26" opacity="0">💨</text>
+  </svg>
+  <div id="count"></div>
+  <p id="cakeMsg" style="margin:0 12px;max-width:420px">Make a wish, my love… then press the button and blow out the candle when we reach 1! 🕯️</p>
+  <button class="btn" id="wishBtn">✨ I made my wish</button>
+  <button class="btn" id="letterBtn" style="display:none">💌 Read your letter</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
