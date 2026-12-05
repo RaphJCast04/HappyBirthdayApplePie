@@ -3,7 +3,7 @@ const HER="Baby Ashiii", ME="Raphael (Your BF)";
 
 // 🔒 SECRET CODES: one for each day, Monday to Sunday. Change them to whatever you like
 // (numbers or words) and only tell her each code when you want that day opened.
-const CODES=["1207","1208","1209","1210","1211","1212","1213"];
+const CODES=["0215","0224","0918","1021","2224","1013","0782"];
 const days=[
  {n:"Monday",d:7,t:"1st Day of the Week Before your Birtday",m:"Hii apple pie, I just want to remind you how lucky I am to have you in my life. Every day, I find more reasons para mahalin ka pa lalo, even in the smallest things you do. You may not always realize how special you are to me, but I hope I never make you doubt it. I am grateful for every moment we share, mga tawanan, kulitan, chikahan and even the little disagreements that teach us to understand each other better. As your special day gets closer, gusto ko lng malaman mo that having you in my life is already one of the greatest gifts I could ever receive. I love you apple pie always and forever."},
  {n:"Tuesday",d:8,t:"2nd Day of the Week Before your Birtday",m:"My favorite person, sometimes I wonder how one person can bring so much happiness into another person's life. Then I remember that person is you. You came into my life and showed me that love isn't just about saying sweet words or making promises. It's about understanding, patience, honesty, and choosing each other even when things get difficult. Thank you for giving me a reason to look forward to tomorrow and someone wonderful to share my dreams with. I don't know what the future holds, but one thing I'm sure of is that I want you to be part of mine. I love you so much, baby."},
